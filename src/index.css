@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Warm Editorial Beige, Espresso & Terracotta-Sage Palette */
+:root {
+  --bg: #f5efe6;
+  --bg-elevated: rgba(236, 227, 212, 0.58);
+  --bg-card: rgba(251, 248, 243, 0.86);
+  --bg-card-hover: rgba(255, 253, 249, 0.96);
+  --text-primary: #1f1b18;
+  --text-secondary: #5c534a;
+  --text-muted: #84786c;
+  --border: rgba(31, 27, 24, 0.12);
+  --border-strong: rgba(31, 27, 24, 0.24);
+  --accent: #b8502b;
+  --accent-soft: rgba(184, 80, 43, 0.11);
+  --accent-glow: rgba(184, 80, 43, 0.16);
+  --java-amber: #26534c;
+  --java-amber-soft: rgba(38, 83, 76, 0.11);
+  --nav-bg: rgba(245, 239, 230, 0.84);
+  --error-text: #b91c1c;
+  --success-bg: rgba(38, 83, 76, 0.12);
+  --success-border: rgba(38, 83, 76, 0.35);
+  --success-text: #1e453f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--text-primary);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+/* Subtle scroll reveal */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Kinetic role transition */
+@keyframes role-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-role-enter {
+  animation: role-enter 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Data packet pulse along architecture flow */
+@keyframes packet-travel {
+  0% {
+    transform: translateX(0%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-packet {
+  animation: packet-travel 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Diagonal sheen hover effect for buttons */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  transform: translateX(110%) skewX(-18deg);
+}
+
+/* Subtle pulse beacon for active engineering status */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.beacon-ring {
+  animation: pulse-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Translucent card surface allowing technical canvas lines to breathe subtly beneath */
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px -6px rgba(31, 27, 24, 0.06);
+  transition:
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-card-hover);
+  box-shadow: 0 14px 32px -12px rgba(31, 27, 24, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-role-enter,
+  .animate-packet,
+  .beacon-ring {
+    animation: none;
+  }
+  .btn-shimmer::after {
+    display: none;
+  }
+}

@@ -1,0 +1,83 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 4963 >>
+stream
+BT /F2 20 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 790 Tm (DHANUSH M) Tj ET
+BT /F2 11 Tf 0.145 0.388 0.922 rg 1 0 0 1 48 774 Tm (Java Developer | Software Developer) Tj ET
+BT /F1 9 Tf 0.392 0.455 0.545 rg 1 0 0 1 48 760 Tm (Coimbatore, Tamil Nadu, India  |  dhanushm0105@gmail.com  |  +91 8838477746) Tj ET
+BT /F1 9 Tf 0.392 0.455 0.545 rg 1 0 0 1 48 748 Tm (GitHub: https://github.com/dhanush0105  |  LinkedIn: https://www.linkedin.com/in/dhanushm0105/) Tj ET
+0.898 0.906 0.922 RG 1 w 48 740 m 547 740 l S
+BT /F2 10 Tf 0.145 0.388 0.922 rg 1 0 0 1 48 726 Tm (PROFESSIONAL SUMMARY) Tj ET
+0.145 0.388 0.922 RG 0.8 w 48 721 m 547 721 l S
+BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 707 Tm (Enthusiastic Integrated M.Tech Computer Science and Engineering student at Sri Krishna College) Tj ET
+BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 694 Tm (of Engineering & Technology, Coimbatore with a strong foundation in Java programming,) Tj ET
+BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 681 Tm (object-oriented programming, data structures, and software development. Interested in Java) Tj ET
+BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 668 Tm (development, backend engineering, and full-stack application development to build reliable,) Tj ET
+BT /F1 9.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 655 Tm (scalable software applications.) Tj ET
+BT /F2 10 Tf 0.145 0.388 0.922 rg 1 0 0 1 48 628 Tm (EDUCATION) Tj ET
+0.145 0.388 0.922 RG 0.8 w 48 623 m 547 623 l S
+BT /F2 10.5 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 609 Tm (Sri Krishna College of Engineering & Technology \(SKCET\)) Tj ET
+BT /F2 9.5 Tf 0.145 0.388 0.922 rg 1 0 0 1 470 609 Tm (2023 - 2028) Tj ET
+BT /F1 9.5 Tf 0.392 0.455 0.545 rg 1 0 0 1 48 596 Tm (M.Tech CSE Integrated \(5-Year Program\)  |  Coimbatore, Tamil Nadu) Tj ET
+BT /F2 10 Tf 0.145 0.388 0.922 rg 1 0 0 1 48 572 Tm (TECHNICAL SKILLS) Tj ET
+0.145 0.388 0.922 RG 0.8 w 48 567 m 547 567 l S
+BT /F1 9.5 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 553 Tm (Programming: Java \(Primary\), Python, C, JavaScript) Tj ET
+BT /F1 9.5 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 540 Tm (Backend & Core Concepts: Spring Boot, Node.js, OOP, Data Structures, Problem Solving, SDLC, REST APIs) Tj ET
+BT /F1 9.5 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 527 Tm (Frontend: HTML, CSS, React.js) Tj ET
+BT /F1 9.5 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 514 Tm (Database & Tools: MySQL, MongoDB, VS Code, Git, GitHub  |  OS: Windows, Linux) Tj ET
+BT /F2 10 Tf 0.145 0.388 0.922 rg 1 0 0 1 48 487 Tm (PROJECTS) Tj ET
+0.145 0.388 0.922 RG 0.8 w 48 482 m 547 482 l S
+BT /F2 10.5 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 468 Tm (LivestoCare - Digital Livestock Health & MRL Monitoring System) Tj ET
+BT /F2 9.5 Tf 0.145 0.388 0.922 rg 1 0 0 1 515 468 Tm (2026) Tj ET
+BT /F1 9 Tf 0.145 0.388 0.922 rg 1 0 0 1 48 456 Tm (Technologies: React.js, Node.js, MongoDB, CSS) Tj ET
+BT /F1 9.2 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 443 Tm (A web-based platform designed to track livestock treatments, antimicrobial usage, and MRL) Tj ET
+BT /F1 9.2 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 430.5 Tm (compliance. Key features include treatment tracking, AMU monitoring, MRL compliance,) Tj ET
+BT /F1 9.2 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 418 Tm (withdrawal-period tracking, role-based access, compliance alerts, and analytics dashboards.) Tj ET
+BT /F2 10.5 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 401.5 Tm (Customer Support Ticket Management System) Tj ET
+BT /F2 9.5 Tf 0.145 0.388 0.922 rg 1 0 0 1 515 401.5 Tm (2025) Tj ET
+BT /F1 9 Tf 0.145 0.388 0.922 rg 1 0 0 1 48 389.5 Tm (Technologies: React.js, Spring Boot, MySQL) Tj ET
+BT /F1 9.2 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 376.5 Tm (A full-stack application to manage customer support issues with real-time status updates and) Tj ET
+BT /F1 9.2 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 364 Tm (priority-based handling. Key features include ticket management, real-time status updates,) Tj ET
+BT /F1 9.2 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 351.5 Tm (priority handling, role-based access, and RESTful APIs.) Tj ET
+BT /F2 10 Tf 0.145 0.388 0.922 rg 1 0 0 1 48 325 Tm (CERTIFICATIONS) Tj ET
+0.145 0.388 0.922 RG 0.8 w 48 320 m 547 320 l S
+BT /F1 9.5 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 306 Tm (- AWS Cloud Quest: Cloud Practitioner) Tj ET
+BT /F1 9.5 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 293 Tm (- Agile Scrum in Practice) Tj ET
+BT /F1 9.5 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 280 Tm (- Data Structure Using Java) Tj ET
+BT /F1 9.5 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 267 Tm (- Introduction to Git & GitHub - GitHub Learning Lab) Tj ET
+BT /F2 10 Tf 0.145 0.388 0.922 rg 1 0 0 1 48 240 Tm (SOFT SKILLS & LANGUAGES) Tj ET
+0.145 0.388 0.922 RG 0.8 w 48 235 m 547 235 l S
+BT /F1 9.3 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 221 Tm (Soft Skills: Analytical Thinking, Logical Thinking, Team Collaboration, Communication, Quick) Tj ET
+BT /F1 9.3 Tf 0.200 0.255 0.333 rg 1 0 0 1 48 208.5 Tm (Learning, Time Management, Adaptability) Tj ET
+BT /F1 9.3 Tf 0.067 0.094 0.153 rg 1 0 0 1 48 196 Tm (Languages: Tamil, English) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5411
+%%EOF
