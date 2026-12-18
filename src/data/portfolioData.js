@@ -18,7 +18,7 @@ export const PERSONAL_INFO = {
   heroTagline:
     'I build practical software solutions with Java, modern web technologies, and a passion for problem-solving.',
   resumeFileName: 'Dhanush_M_Java_Developer_Resume.pdf',
-  resumePath: '/Dhanush_M_Resume.pdf',
+  resumePath: `${import.meta.env.BASE_URL}Dhanush_M_Resume.pdf`,
 };
 
 export const NAV_LINKS = [
