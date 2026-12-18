@@ -91,7 +91,7 @@ function RoleFocusDisplay() {
  */
 function EditorialPortrait() {
   return (
-    <div className="group relative mx-auto w-full max-w-[330px] sm:max-w-[360px]">
+    <div className="group relative mx-auto w-full max-w-[340px] sm:max-w-[370px] lg:mx-0 lg:mr-2.5 lg:ml-auto">
       {/* Architectural Offset Frame Accent */}
       <div
         className="pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-2xl border border-[var(--accent)]/40 transition-transform duration-500 ease-out group-hover:translate-x-1.5 group-hover:translate-y-1.5"
@@ -105,7 +105,7 @@ function EditorialPortrait() {
             alt="Dhanush M - Java Developer and Software Developer"
             loading="eager"
             decoding="async"
-            className="h-full w-full origin-[52%_34%] scale-[1.24] object-cover object-[52%_28%] saturate-[0.96] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.3]"
+            className="h-full w-full object-cover object-center saturate-[0.96] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
 
           {/* Subtle warm edge vignette */}
