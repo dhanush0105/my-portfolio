@@ -72,46 +72,39 @@
 .reveal-item.is-visible {
   opacity: 1;
   transform: translateY(0);
+  will-change: auto;
 }
 
-/* Kinetic role transition */
+/* Kinetic role transition (zero blur for crisp typography) */
 @keyframes role-enter {
   0% {
     opacity: 0;
-    transform: translateY(10px);
-    filter: blur(4px);
+    transform: translateY(8px);
   }
   100% {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
   }
 }
 
 .animate-role-enter {
-  animation: role-enter 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: role-enter 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Data packet pulse along architecture flow */
-@keyframes packet-travel {
+/* Crisp card entrance for interactive skill spotlight */
+@keyframes skill-fade-in {
   0% {
-    transform: translateX(0%);
     opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  80% {
-    opacity: 1;
+    transform: translateY(6px);
   }
   100% {
-    transform: translateX(100%);
-    opacity: 0;
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-.animate-packet {
-  animation: packet-travel 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+.animate-skill-in {
+  animation: skill-fade-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Diagonal sheen hover effect for buttons */
@@ -159,17 +152,15 @@
   animation: pulse-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
-/* Translucent card surface allowing technical canvas lines to breathe subtly beneath */
+/* Crisp card surface keeping typography sharp across hover and click interactions */
 .surface-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border);
-  backdrop-filter: blur(8px);
   box-shadow: 0 4px 20px -6px rgba(31, 27, 24, 0.06);
   transition:
-    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.28s ease,
-    background-color 0.28s ease,
-    box-shadow 0.28s ease;
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
 }
 
 .surface-card:hover {
@@ -188,11 +179,32 @@
     transition: none;
   }
   .animate-role-enter,
-  .animate-packet,
+  .animate-skill-in,
   .beacon-ring {
     animation: none;
   }
   .btn-shimmer::after {
     display: none;
+  }
+}
+
+/* Isolate the Resume Preview sheet when printing from the Resume Modal */
+@media print {
+  body.resume-printing * {
+    visibility: hidden !important;
+  }
+  body.resume-printing #resume-print-sheet,
+  body.resume-printing #resume-print-sheet * {
+    visibility: visible !important;
+  }
+  body.resume-printing #resume-print-sheet {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 16px 24px !important;
   }
 }

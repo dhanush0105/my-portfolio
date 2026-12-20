@@ -1,14 +1,15 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { NAV_LINKS, PERSONAL_INFO } from '../data/portfolioData';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 
 /**
- * Architectural top navigation with DM monogram, scroll-spy, and mobile drawer.
+ * Architectural top navigation with clean brand mark, scroll-spy, and accessible mobile drawer.
  */
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const toggleBtnRef = useRef(null);
 
   const sectionIds = useMemo(() => NAV_LINKS.map((item) => item.id), []);
   const activeId = useScrollSpy(sectionIds, 140);
@@ -20,6 +21,19 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        toggleBtnRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
+
   return (
     <header
       className={`sticky top-0 z-40 w-full transition-all duration-300 ${
@@ -28,20 +42,17 @@ export default function Navbar() {
       style={{ backgroundColor: scrolled ? 'var(--nav-bg)' : 'transparent' }}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* DM Architectural Monogram */}
+        {/* Brand Mark */}
         <a
           href="#home"
-          className="group inline-flex items-center gap-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+          className="group inline-flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
           aria-label="Dhanush M - Home"
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] font-mono text-xs font-bold tracking-wider text-[var(--text-primary)] transition-all duration-200 group-hover:border-[var(--accent)] group-hover:shadow-xs">
-            {PERSONAL_INFO.initials}
-            <span
-              className="absolute -right-0.5 -bottom-0.5 h-2 w-2 rounded-full bg-[var(--java-amber)]"
-              aria-hidden="true"
-            />
-          </span>
-          <span className="hidden font-display text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:inline-block">
+          <span
+            className="h-2.5 w-2.5 rounded-full bg-[var(--accent)] transition-transform duration-200 group-hover:scale-125"
+            aria-hidden="true"
+          />
+          <span className="font-display text-base font-bold tracking-tight text-[var(--text-primary)]">
             {PERSONAL_INFO.name}
           </span>
         </a>
@@ -84,6 +95,7 @@ export default function Navbar() {
           </a>
 
           <button
+            ref={toggleBtnRef}
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] md:hidden"

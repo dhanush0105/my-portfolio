@@ -12,16 +12,26 @@ import {
 } from '../data/portfolioData';
 
 /**
- * Clean ATS-aligned Resume Preview modal matching the active theme with direct PDF download.
+ * Clean ATS-aligned Resume Preview modal with isolated print support and direct PDF download.
  */
 export default function ResumeModal({ isOpen, onClose }) {
   useEffect(() => {
     if (!isOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.body.classList.add('resume-printing');
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.classList.remove('resume-printing');
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -79,16 +89,16 @@ export default function ResumeModal({ isOpen, onClose }) {
           </div>
         </div>
 
-        {/* Document Body */}
-        <div className="overflow-y-auto p-6 sm:p-8">
+        {/* Printable Document Body */}
+        <div id="resume-print-sheet" className="overflow-y-auto p-6 sm:p-8">
           <div className="border-b border-[var(--border)] pb-4">
             <h3 className="text-2xl font-bold text-[var(--text-primary)]">{PERSONAL_INFO.name}</h3>
             <p className="mt-0.5 text-sm font-semibold text-[var(--accent)]">
               {PERSONAL_INFO.primaryRole} | {PERSONAL_INFO.secondaryRole}
             </p>
             <p className="mt-2 font-mono text-xs text-[var(--text-secondary)]">
-              {PERSONAL_INFO.location} · {PERSONAL_INFO.email} · {PERSONAL_INFO.phone} ·
-              github.com/dhanush0105 · linkedin.com/in/dhanushm0105
+              {PERSONAL_INFO.location} · {PERSONAL_INFO.email} · github.com/dhanush0105 ·
+              linkedin.com/in/dhanushm0105
             </p>
           </div>
 

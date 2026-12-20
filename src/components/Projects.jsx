@@ -10,6 +10,9 @@ import SectionHeader from './SectionHeader';
  */
 function ProjectShowcaseRow({ project, index }) {
   const [panelTab, setPanelTab] = useState('features');
+  const featuresTabId = `${project.id}-tab-features`;
+  const archTabId = `${project.id}-tab-architecture`;
+  const panelId = `${project.id}-panel`;
 
   return (
     <Reveal delay={index * 90}>
@@ -38,21 +41,14 @@ function ProjectShowcaseRow({ project, index }) {
                 Verified Stack
               </p>
               <div className="mt-2.5 flex flex-wrap gap-2">
-                {project.technologies.map((tech) => {
-                  const isJavaOrBackend = tech === 'Spring Boot' || tech === 'Node.js';
-                  return (
-                    <span
-                      key={tech}
-                      className={`rounded-lg px-3 py-1 font-mono text-xs font-medium ${
-                        isJavaOrBackend
-                          ? 'border border-[var(--accent)]/40 bg-[var(--accent-soft)] text-[var(--accent)]'
-                          : 'border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {tech}
-                    </span>
-                  );
-                })}
+                {project.technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-xs font-medium text-[var(--text-primary)]"
+                  >
+                    {tech}
+                  </span>
+                ))}
               </div>
             </div>
 
@@ -87,9 +83,11 @@ function ProjectShowcaseRow({ project, index }) {
                   aria-label={`${project.title} details`}
                 >
                   <button
+                    id={featuresTabId}
                     type="button"
                     role="tab"
                     aria-selected={panelTab === 'features'}
+                    aria-controls={panelId}
                     onClick={() => setPanelTab('features')}
                     className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
                       panelTab === 'features'
@@ -100,9 +98,11 @@ function ProjectShowcaseRow({ project, index }) {
                     Features
                   </button>
                   <button
+                    id={archTabId}
                     type="button"
                     role="tab"
                     aria-selected={panelTab === 'architecture'}
+                    aria-controls={panelId}
                     onClick={() => setPanelTab('architecture')}
                     className={`rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors ${
                       panelTab === 'architecture'
@@ -115,57 +115,63 @@ function ProjectShowcaseRow({ project, index }) {
                 </div>
               </div>
 
-              {panelTab === 'features' ? (
-                <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
-                  {project.features.map((feature, fIdx) => (
-                    <li
-                      key={feature}
-                      className="flex items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2.5 text-sm text-[var(--text-primary)]"
-                    >
-                      <span className="font-mono text-[11px] text-[var(--java-amber)]">
-                        0{fIdx + 1}
+              <div
+                id={panelId}
+                role="tabpanel"
+                aria-labelledby={panelTab === 'features' ? featuresTabId : archTabId}
+              >
+                {panelTab === 'features' ? (
+                  <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                    {project.features.map((feature, fIdx) => (
+                      <li
+                        key={feature}
+                        className="flex items-center gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2.5 text-sm text-[var(--text-primary)]"
+                      >
+                        <span className="font-mono text-[11px] text-[var(--java-amber)]">
+                          {String(fIdx + 1).padStart(2, '0')}
+                        </span>
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className="mt-4 space-y-2.5">
+                    <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-3">
+                      <div className="flex items-center gap-2.5">
+                        <Layers className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                        <span className="font-mono text-xs text-[var(--text-muted)]">Client</span>
+                      </div>
+                      <span className="text-sm font-semibold text-[var(--text-primary)]">
+                        {project.architecture.client}
                       </span>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <div className="mt-4 space-y-2.5">
-                  <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-3">
-                    <div className="flex items-center gap-2.5">
-                      <Layers className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                      <span className="font-mono text-xs text-[var(--text-muted)]">Client</span>
                     </div>
-                    <span className="text-sm font-semibold text-[var(--text-primary)]">
-                      {project.architecture.client}
-                    </span>
-                  </div>
 
-                  <div className="flex items-center justify-between rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] p-3">
-                    <div className="flex items-center gap-2.5">
-                      <Server className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                      <span className="font-mono text-xs text-[var(--accent)]">Backend</span>
+                    <div className="flex items-center justify-between rounded-lg border border-[var(--accent)]/40 bg-[var(--accent-soft)] p-3">
+                      <div className="flex items-center gap-2.5">
+                        <Server className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                        <span className="font-mono text-xs text-[var(--accent)]">Backend</span>
+                      </div>
+                      <span className="text-sm font-semibold text-[var(--text-primary)]">
+                        {project.architecture.server}
+                      </span>
                     </div>
-                    <span className="text-sm font-semibold text-[var(--text-primary)]">
-                      {project.architecture.server}
-                    </span>
-                  </div>
 
-                  <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-3">
-                    <div className="flex items-center gap-2.5">
-                      <Database className="h-4 w-4 text-[var(--java-amber)]" aria-hidden="true" />
-                      <span className="font-mono text-xs text-[var(--text-muted)]">Data</span>
+                    <div className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-card)] p-3">
+                      <div className="flex items-center gap-2.5">
+                        <Database className="h-4 w-4 text-[var(--java-amber)]" aria-hidden="true" />
+                        <span className="font-mono text-xs text-[var(--text-muted)]">Data</span>
+                      </div>
+                      <span className="text-sm font-semibold text-[var(--text-primary)]">
+                        {project.architecture.database}
+                      </span>
                     </div>
-                    <span className="text-sm font-semibold text-[var(--text-primary)]">
-                      {project.architecture.database}
-                    </span>
-                  </div>
 
-                  <p className="pt-1 font-mono text-[11px] text-[var(--text-secondary)]">
-                    Flow: {project.architecture.flowLabel}
-                  </p>
-                </div>
-              )}
+                    <p className="pt-1 font-mono text-[11px] text-[var(--text-secondary)]">
+                      Flow: {project.architecture.flowLabel}
+                    </p>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>

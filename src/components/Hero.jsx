@@ -14,8 +14,8 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 import InteractiveSurface from './InteractiveSurface';
 
 const FOCUS_STREAMS = [
-  'Core Java & Object-Oriented Design',
-  'Spring Boot & RESTful APIs',
+  'Software Engineering & Clean Architecture',
+  'Spring Boot, Node.js & RESTful APIs',
   'Data Structures & Problem Solving',
   'Full-Stack Web Applications',
 ];
@@ -23,23 +23,23 @@ const FOCUS_STREAMS = [
 const HERO_PILLARS = [
   {
     code: '01',
-    label: 'Primary Language',
-    value: 'Java · OOP · DSA',
+    label: 'Languages',
+    value: 'Java - Python - C - JavaScript',
   },
   {
     code: '02',
-    label: 'Backend Stack',
-    value: 'Spring Boot · Node.js',
+    label: 'Backend & APIs',
+    value: 'Spring Boot - Node.js - REST APIs',
   },
   {
     code: '03',
     label: 'Frontend & Data',
-    value: 'React.js · MySQL · MongoDB',
+    value: 'React.js - MySQL - MongoDB',
   },
   {
     code: '04',
     label: 'Academic Track',
-    value: 'M.Tech CSE · SKCET (2023-2028)',
+    value: 'M.Tech CSE - SKCET (2023-2028)',
   },
 ];
 
@@ -102,7 +102,7 @@ function EditorialPortrait() {
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)]">
           <img
             src={profilePhoto}
-            alt="Dhanush M - Java Developer and Software Developer"
+            alt="Dhanush M - Software Developer and Full-Stack Engineer"
             loading="eager"
             decoding="async"
             className="h-full w-full object-cover object-center saturate-[0.96] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -118,16 +118,17 @@ function EditorialPortrait() {
         {/* Clean Mat Caption Strip below photo */}
         <div className="mt-2.5 flex items-center justify-between px-1.5 py-1">
           <div className="flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono text-[10px] font-bold text-[var(--text-primary)]">
-              {PERSONAL_INFO.initials}
-            </span>
+            <span
+              className="h-2 w-2 rounded-full bg-[var(--java-amber)]"
+              aria-hidden="true"
+            />
             <span className="text-xs font-bold text-[var(--text-primary)]">
               {PERSONAL_INFO.name}
             </span>
           </div>
 
           <span className="font-mono text-[11px] font-medium text-[var(--java-amber)]">
-            Java Developer
+            {PERSONAL_INFO.primaryRole}
           </span>
         </div>
       </InteractiveSurface>
@@ -155,7 +156,7 @@ export default function Hero({ onOpenResumePreview }) {
                   <span className="beacon-ring absolute inline-flex h-full w-full rounded-full bg-[var(--java-amber)]" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[var(--java-amber)]" />
                 </span>
-                {PERSONAL_INFO.initials} · M.Tech CSE (SKCET)
+                M.Tech CSE (SKCET)
               </span>
 
               <span className="inline-flex items-center gap-1.5">
@@ -291,7 +292,7 @@ export default function Hero({ onOpenResumePreview }) {
           <span>Scroll to explore</span>
         </a>
         <span className="font-mono text-[11px] text-[var(--text-muted)]">
-          Java · Spring Boot · React.js
+          Full-Stack - Backend - Problem Solving
         </span>
       </div>
     </section>

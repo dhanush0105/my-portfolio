@@ -1,4 +1,4 @@
-import { Globe2, MapPin } from 'lucide-react';
+import { Globe2, MapPin, Terminal } from 'lucide-react';
 import {
   ABOUT_PARAGRAPHS,
   LANGUAGES,
@@ -22,7 +22,7 @@ export default function About() {
           index="01"
           eyebrow="About Me"
           title="Engineering Mindset & Foundation"
-          subtitle="Focused on Java development, backend architecture, and practical full-stack problem solving."
+          subtitle="Focused on software engineering, backend architecture, and practical full-stack problem solving."
         />
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:items-start">
@@ -30,8 +30,8 @@ export default function About() {
           <Reveal className="lg:sticky lg:top-24 lg:col-span-5">
             <div className="surface-card rounded-2xl p-6 sm:p-7">
               <div className="flex items-center gap-4 border-b border-[var(--border)] pb-6">
-                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] font-mono text-lg font-bold text-[var(--text-primary)]">
-                  {PERSONAL_INFO.initials}
+                <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--accent)]">
+                  <Terminal className="h-5 w-5" aria-hidden="true" />
                   <span
                     className="absolute -right-1 -bottom-1 h-3 w-3 rounded-full border-2 border-[var(--bg-card)] bg-[var(--java-amber)]"
                     aria-hidden="true"
@@ -42,7 +42,7 @@ export default function About() {
                     {PERSONAL_INFO.name}
                   </h3>
                   <p className="mt-0.5 font-mono text-xs text-[var(--accent)]">
-                    {PERSONAL_INFO.primaryRole} · {PERSONAL_INFO.secondaryRole}
+                    {PERSONAL_INFO.primaryRole} - {PERSONAL_INFO.secondaryRole}
                   </p>
                 </div>
               </div>

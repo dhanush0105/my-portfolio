@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://dhanush0105.github.io/my-portfolio/sitemap.xml

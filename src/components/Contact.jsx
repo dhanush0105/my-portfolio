@@ -1,33 +1,24 @@
 import { useState } from 'react';
 import {
   ArrowUpRight,
+  Briefcase,
   Check,
   Copy,
+  Download,
   Github,
   Linkedin,
   Mail,
   MapPin,
-  Phone,
-  Send,
 } from 'lucide-react';
 import { CONTACT_SECTION, PERSONAL_INFO } from '../data/portfolioData';
+import InteractiveSurface from './InteractiveSurface';
 import Reveal from './Reveal';
 import SectionHeader from './SectionHeader';
 
-const INITIAL_FORM = {
-  name: '',
-  email: '',
-  subject: '',
-  message: '',
-};
-
 /**
- * Editorial Contact section with direct email copy, social links, and accessible form.
+ * Clean editorial Contact section with direct channels and quick action tiles.
  */
 export default function Contact() {
-  const [formData, setFormData] = useState(INITIAL_FORM);
-  const [errors, setErrors] = useState({});
-  const [statusMessage, setStatusMessage] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -40,51 +31,6 @@ export default function Contact() {
     }
   };
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors((prev) => ({ ...prev, [name]: '' }));
-    }
-  };
-
-  const validate = () => {
-    const nextErrors = {};
-    if (!formData.name.trim()) nextErrors.name = 'Please enter your name.';
-    if (!formData.email.trim()) {
-      nextErrors.email = 'Please enter your email address.';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
-      nextErrors.email = 'Please enter a valid email address.';
-    }
-    if (!formData.message.trim() || formData.message.trim().length < 10) {
-      nextErrors.message = 'Please enter a message (at least 10 characters).';
-    }
-    return nextErrors;
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const validationErrors = validate();
-
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      setStatusMessage('');
-      return;
-    }
-
-    const subjectText = formData.subject.trim()
-      ? formData.subject.trim()
-      : `Portfolio Inquiry from ${formData.name.trim()}`;
-    const bodyText = `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\n\n${formData.message.trim()}`;
-    window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
-
-    setStatusMessage(
-      `Thanks, ${formData.name.trim()}! Your default email client has been opened to send your message to ${PERSONAL_INFO.email}.`
-    );
-    setFormData(INITIAL_FORM);
-    setErrors({});
-  };
-
   return (
     <section id="contact" className="py-22 sm:py-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -95,68 +41,59 @@ export default function Contact() {
           subtitle={CONTACT_SECTION.description}
         />
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-12">
-          {/* Left Direct Channels */}
-          <Reveal className="space-y-6 lg:col-span-5">
-            <div className="surface-card rounded-2xl p-6">
-              <p className="font-mono text-xs tracking-wider text-[var(--text-muted)] uppercase">
-                Direct Contact
-              </p>
+        <div className="mt-14 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+          {/* Left: Direct Contact Details */}
+          <Reveal className="lg:col-span-5">
+            <InteractiveSurface className="h-full rounded-2xl p-6 sm:p-7">
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-mono text-xs tracking-wider text-[var(--text-muted)] uppercase">
+                  Direct Contact
+                </p>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--java-amber)]/35 bg-[var(--java-amber-soft)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--java-amber)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--java-amber)]" />
+                  Available
+                </span>
+              </div>
 
-              {/* Email row with Copy */}
-              <div className="mt-5 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5">
-                <a
-                  href={`mailto:${PERSONAL_INFO.email}`}
-                  className="flex min-w-0 items-center gap-3"
-                >
+              {/* Email Copy Card */}
+              <div className="mt-5 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 transition-colors hover:border-[var(--border-strong)]">
+                <div className="flex min-w-0 items-center gap-3">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span className="min-w-0">
+                  <div className="min-w-0">
                     <span className="block font-mono text-[11px] text-[var(--text-muted)]">
                       EMAIL
                     </span>
                     <span className="block truncate text-sm font-semibold text-[var(--text-primary)]">
                       {PERSONAL_INFO.email}
                     </span>
-                  </span>
-                </a>
+                  </div>
+                </div>
 
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+                  className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-2.5 font-mono text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
                 >
                   {copiedEmail ? (
-                    <Check className="h-3.5 w-3.5 text-[var(--java-amber)]" aria-hidden="true" />
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[var(--java-amber)]" aria-hidden="true" />
+                      <span className="text-[var(--java-amber)]">Copied</span>
+                    </>
                   ) : (
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                    <>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Copy</span>
+                    </>
                   )}
                 </button>
               </div>
 
-              {/* Phone row */}
-              <a
-                href={PERSONAL_INFO.phoneHref}
-                className="mt-3 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 transition-colors hover:border-[var(--border-strong)]"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--java-amber-soft)] text-[var(--java-amber)]">
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="block font-mono text-[11px] text-[var(--text-muted)]">
-                    PHONE
-                  </span>
-                  <span className="block text-sm font-semibold text-[var(--text-primary)]">
-                    {PERSONAL_INFO.phone}
-                  </span>
-                </span>
-              </a>
-
-              {/* Location */}
+              {/* Location Row */}
               <div className="mt-3 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[var(--accent)]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--java-amber-soft)] text-[var(--java-amber)]">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span>
@@ -169,181 +106,115 @@ export default function Contact() {
                 </span>
               </div>
 
-              {/* Social Links */}
-              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-[var(--border)] pt-5">
-                <a
-                  href={PERSONAL_INFO.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                >
-                  <Github className="h-4 w-4" aria-hidden="true" />
-                  <span>GitHub</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+              {/* Direct Email Action */}
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="group mt-3 flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-3.5 transition-colors hover:border-[var(--accent)] hover:bg-[var(--bg-card-hover)]"
+              >
+                <span className="font-mono text-xs font-medium text-[var(--text-secondary)] group-hover:text-[var(--text-primary)]">
+                  Send a direct message via email
+                </span>
+                <ArrowUpRight
+                  className="h-4 w-4 shrink-0 text-[var(--accent)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </InteractiveSurface>
+          </Reveal>
 
+          {/* Right: Opportunities & Quick Connect Tiles */}
+          <Reveal delay={80} className="lg:col-span-7">
+            <InteractiveSurface className="h-full rounded-2xl p-6 sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-5">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--accent)]">
+                    <Briefcase className="h-4.5 w-4.5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
+                      Open For Opportunities
+                    </p>
+                    <h3 className="font-display text-lg font-bold text-[var(--text-primary)] sm:text-xl">
+                      Software Developer - Backend - Full-Stack
+                    </h3>
+                  </div>
+                </div>
+
+                <span className="rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-3 py-1 font-mono text-xs text-[var(--text-secondary)]">
+                  Remote &amp; On-site
+                </span>
+              </div>
+
+              <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                Currently pursuing M.Tech CSE (Integrated) at SKCET and actively looking for
+                software engineering internships, backend or full-stack roles, and collaborative builds.
+              </p>
+
+              {/* Clean Interactive Action Tiles */}
+              <div className="mt-6 grid gap-3 sm:grid-cols-3">
                 <a
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  className="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:bg-[var(--bg-card-hover)]"
                 >
-                  <Linkedin className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-                  <span>LinkedIn</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <div className="flex items-center justify-between">
+                    <Linkedin className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="h-4 w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="mt-4">
+                    <p className="text-sm font-bold text-[var(--text-primary)]">LinkedIn</p>
+                    <p className="mt-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
+                      Connect &amp; message
+                    </p>
+                  </div>
+                </a>
+
+                <a
+                  href={PERSONAL_INFO.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--java-amber)] hover:bg-[var(--bg-card-hover)]"
+                >
+                  <div className="flex items-center justify-between">
+                    <Github className="h-5 w-5 text-[var(--java-amber)]" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="h-4 w-4 text-[var(--text-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--java-amber)]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="mt-4">
+                    <p className="text-sm font-bold text-[var(--text-primary)]">GitHub</p>
+                    <p className="mt-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
+                      View repositories
+                    </p>
+                  </div>
+                </a>
+
+                <a
+                  href={PERSONAL_INFO.resumePath}
+                  download={PERSONAL_INFO.resumeFileName}
+                  className="btn-shimmer group flex flex-col justify-between rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
+                >
+                  <div className="flex items-center justify-between">
+                    <Download className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="h-4 w-4 text-[var(--accent)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="mt-4">
+                    <p className="text-sm font-bold text-[var(--text-primary)]">Resume PDF</p>
+                    <p className="mt-0.5 font-mono text-[11px] text-[var(--accent)]">
+                      Direct download
+                    </p>
+                  </div>
                 </a>
               </div>
-            </div>
-          </Reveal>
-
-          {/* Right Accessible Contact Form */}
-          <Reveal delay={80} className="lg:col-span-7">
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="surface-card rounded-2xl p-6 sm:p-8"
-            >
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="block font-mono text-xs font-semibold text-[var(--text-secondary)] uppercase"
-                  >
-                    Name <span className="text-[var(--java-amber)]">*</span>
-                  </label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    required
-                    autoComplete="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    aria-invalid={Boolean(errors.name)}
-                    aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                    placeholder="Your name"
-                    className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
-                  />
-                  {errors.name && (
-                    <p
-                      id="contact-name-error"
-                      className="mt-1.5 text-xs font-medium"
-                      style={{ color: 'var(--error-text)' }}
-                    >
-                      {errors.name}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="block font-mono text-xs font-semibold text-[var(--text-secondary)] uppercase"
-                  >
-                    Email <span className="text-[var(--java-amber)]">*</span>
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                    placeholder="you@company.com"
-                    className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
-                  />
-                  {errors.email && (
-                    <p
-                      id="contact-email-error"
-                      className="mt-1.5 text-xs font-medium"
-                      style={{ color: 'var(--error-text)' }}
-                    >
-                      {errors.email}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="mt-5">
-                <label
-                  htmlFor="contact-subject"
-                  className="block font-mono text-xs font-semibold text-[var(--text-secondary)] uppercase"
-                >
-                  Subject
-                </label>
-                <input
-                  id="contact-subject"
-                  name="subject"
-                  type="text"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  placeholder="Java Developer Opportunity / Technical Collaboration"
-                  className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
-                />
-              </div>
-
-              <div className="mt-5">
-                <label
-                  htmlFor="contact-message"
-                  className="block font-mono text-xs font-semibold text-[var(--text-secondary)] uppercase"
-                >
-                  Message <span className="text-[var(--java-amber)]">*</span>
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={4}
-                  required
-                  value={formData.message}
-                  onChange={handleChange}
-                  aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                  placeholder="Write your message..."
-                  className="mt-2 w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none"
-                />
-                {errors.message && (
-                  <p
-                    id="contact-message-error"
-                    className="mt-1.5 text-xs font-medium"
-                    style={{ color: 'var(--error-text)' }}
-                  >
-                    {errors.message}
-                  </p>
-                )}
-              </div>
-
-              {statusMessage && (
-                <div
-                  role="status"
-                  aria-live="polite"
-                  className="mt-5 rounded-xl border px-4 py-3 text-sm font-medium"
-                  style={{
-                    backgroundColor: 'var(--success-bg)',
-                    borderColor: 'var(--success-border)',
-                    color: 'var(--success-text)',
-                  }}
-                >
-                  {statusMessage}
-                </div>
-              )}
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <p className="font-mono text-xs text-[var(--text-muted)]">
-                  Direct mailto: {PERSONAL_INFO.email}
-                </p>
-
-                <button
-                  type="submit"
-                  className="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-                >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  Send Message
-                </button>
-              </div>
-            </form>
+            </InteractiveSurface>
           </Reveal>
         </div>
       </div>

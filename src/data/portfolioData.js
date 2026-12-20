@@ -1,23 +1,20 @@
 export const PERSONAL_INFO = {
-  initials: 'DM',
   name: 'Dhanush M',
-  primaryRole: 'Java Developer',
-  secondaryRole: 'Software Developer',
+  primaryRole: 'Software Developer',
+  secondaryRole: 'Full-Stack & Backend Engineer',
   animatedRoles: [
-    'Java Developer',
     'Software Developer',
+    'Full-Stack Web Developer',
     'Backend & REST API Builder',
     'Problem Solver',
   ],
-  location: 'Coimbatore, Tamil Nadu, India',
+  location: 'Salem, Tamil Nadu, India',
   email: 'dhanushm0105@gmail.com',
-  phone: '+91 8838477746',
-  phoneHref: 'tel:+918838477746',
   github: 'https://github.com/dhanush0105',
   linkedin: 'https://www.linkedin.com/in/dhanushm0105/',
   heroTagline:
-    'I build practical software solutions with Java, modern web technologies, and a passion for problem-solving.',
-  resumeFileName: 'Dhanush_M_Java_Developer_Resume.pdf',
+    'I build practical software solutions across backend systems, modern web technologies, and structured problem-solving.',
+  resumeFileName: 'Dhanush_M_Software_Developer_Resume.pdf',
   resumePath: `${import.meta.env.BASE_URL}Dhanush_M_Resume.pdf`,
 };
 
@@ -33,108 +30,73 @@ export const NAV_LINKS = [
 
 export const ABOUT_PARAGRAPHS = [
   'I am an enthusiastic Integrated M.Tech Computer Science and Engineering student at Sri Krishna College of Engineering & Technology, Coimbatore.',
-  'I have a strong foundation in Java programming, object-oriented programming, data structures, and software development. I am interested in Java development, backend engineering, and full-stack application development.',
-  'I enjoy solving programming problems, building practical applications, and continuously improving my technical skills.',
-  'My goal is to become a skilled Java Developer and contribute to developing reliable, scalable software applications.',
+  'I have a strong foundation in programming, object-oriented design, data structures, and software development. I enjoy working across backend services, databases, and full-stack web applications.',
+  'I like solving programming problems, building practical applications with modern frameworks, and continuously expanding my technical skill set.',
+  'My goal is to grow as a skilled Software Developer and contribute to building reliable, scalable software applications.',
 ];
-
-export const JAVA_SPOTLIGHT = {
-  title: 'Core Java & Backend Engineering',
-  subtitle: 'Primary Technical Focus',
-  description:
-    'Building structured, maintainable software grounded in Object-Oriented Programming, Data Structures, RESTful service design, and Spring Boot.',
-  pillars: [
-    {
-      label: 'Object-Oriented Design',
-      detail: 'Encapsulation, inheritance, polymorphism, and clean modular architecture in Java.',
-    },
-    {
-      label: 'Data Structures & Logic',
-      detail: 'Algorithmic problem solving, structured collections, and efficient complexity trade-offs.',
-    },
-    {
-      label: 'Spring Boot & REST APIs',
-      detail: 'Layered backend controllers, services, database integration, and clean API contracts.',
-    },
-  ],
-};
 
 export const SKILL_CATEGORIES = [
   {
     id: 'programming',
-    group: 'java-backend',
     title: 'Programming',
-    featured: true,
     items: [
-      { name: 'Java', primary: true },
-      { name: 'Python', primary: false },
-      { name: 'C', primary: false },
-      { name: 'JavaScript', primary: false },
+      { name: 'Java' },
+      { name: 'Python' },
+      { name: 'C' },
+      { name: 'JavaScript' },
     ],
   },
   {
     id: 'backend',
-    group: 'java-backend',
     title: 'Backend',
-    featured: true,
     items: [
-      { name: 'Spring Boot', primary: true },
-      { name: 'Node.js', primary: false },
+      { name: 'Spring Boot' },
+      { name: 'Node.js' },
     ],
   },
   {
     id: 'concepts',
-    group: 'concepts',
     title: 'Core Concepts',
-    featured: false,
     items: [
-      { name: 'OOP', primary: true },
-      { name: 'Data Structures', primary: true },
-      { name: 'Problem Solving', primary: false },
-      { name: 'SDLC', primary: false },
-      { name: 'REST APIs', primary: true },
+      { name: 'OOP' },
+      { name: 'Data Structures' },
+      { name: 'Problem Solving' },
+      { name: 'SDLC' },
+      { name: 'REST APIs' },
     ],
   },
   {
     id: 'frontend',
-    group: 'frontend',
     title: 'Frontend',
-    featured: false,
     items: [
-      { name: 'HTML', primary: false },
-      { name: 'CSS', primary: false },
-      { name: 'React.js', primary: false },
+      { name: 'HTML' },
+      { name: 'CSS' },
+      { name: 'React.js' },
     ],
   },
   {
     id: 'database',
-    group: 'data-tools',
     title: 'Database',
-    featured: false,
     items: [
-      { name: 'MySQL', primary: false },
-      { name: 'MongoDB', primary: false },
+      { name: 'MySQL' },
+      { name: 'MongoDB' },
     ],
   },
   {
     id: 'tools',
-    group: 'data-tools',
     title: 'Tools',
-    featured: false,
     items: [
-      { name: 'VS Code', primary: false },
-      { name: 'Git', primary: false },
-      { name: 'GitHub', primary: false },
+      { name: 'VS Code' },
+      { name: 'Git' },
+      { name: 'GitHub' },
     ],
   },
   {
     id: 'os',
-    group: 'data-tools',
     title: 'Operating Systems',
-    featured: false,
     items: [
-      { name: 'Windows', primary: false },
-      { name: 'Linux', primary: false },
+      { name: 'Windows' },
+      { name: 'Linux' },
     ],
   },
 ];
@@ -145,7 +107,7 @@ export const EDUCATION = {
   period: '2023-2028',
   location: 'Coimbatore, Tamil Nadu',
   highlights: [
-    'Focused on Java Programming, Data Structures, and Object-Oriented Software Design',
+    'Focused on Programming Languages, Data Structures, and Object-Oriented Software Design',
     'Coursework spanning Software Development Life Cycle (SDLC), Database Systems, and Web Technologies',
     'Applying engineering principles across full-stack academic and practical software projects',
   ],
@@ -181,7 +143,7 @@ export const PROJECTS = [
     id: 'ticket-management',
     year: '2025',
     title: 'Customer Support Ticket Management System',
-    category: 'Java Spring Boot Full-Stack Application',
+    category: 'Spring Boot Full-Stack Application',
     technologies: ['React.js', 'Spring Boot', 'MySQL'],
     description:
       'A full-stack application to manage customer support issues with real-time status updates and priority-based handling.',
@@ -207,21 +169,25 @@ export const CERTIFICATIONS = [
     title: 'AWS Cloud Quest: Cloud Practitioner',
     issuer: 'Amazon Web Services',
     focus: 'Cloud Foundations & Core AWS Architecture',
+    url: 'https://drive.google.com/file/d/18sj3aF0x3bXCv2vd3J5igqeLPRaZowM6/view?usp=drive_link',
   },
   {
     title: 'Agile Scrum in Practice',
     issuer: 'Agile Methodology',
     focus: 'Iterative Delivery, Sprint Planning & SDLC',
+    url: 'https://drive.google.com/file/d/1A0ymA74HkFN399FyK4573TKlgsLMl5yv/view?usp=drive_link',
   },
   {
     title: 'Data Structure Using Java',
-    issuer: 'Java & Algorithms',
-    focus: 'Arrays, Linked Structures, Trees, Stacks & Queues in Java',
+    issuer: 'Algorithms & Structures',
+    focus: 'Arrays, Linked Structures, Trees, Stacks & Queues',
+    url: 'https://drive.google.com/file/d/1-sCR4TNQqZzRDaHDnjr83SdtZP8ioiY5/view?usp=drive_link',
   },
   {
-    title: 'Introduction to Git & GitHub',
-    issuer: 'GitHub Learning Lab',
-    focus: 'Version Control, Branching & Collaborative Workflows',
+    title: 'Cybersecurity Analyst',
+    issuer: 'Cybersecurity',
+    focus: 'Threat Analysis, Security Fundamentals & Risk Assessment',
+    url: 'https://drive.google.com/file/d/1TF_oyoJBzt0vFSaSO4L8x7w4iIGogewa/view?usp=drive_link',
   },
 ];
 

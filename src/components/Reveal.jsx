@@ -1,21 +1,24 @@
 import { useEffect, useRef, useState } from 'react';
 
+function shouldSkipReveal() {
+  if (typeof window === 'undefined') return true;
+  return (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    typeof IntersectionObserver === 'undefined'
+  );
+}
+
 /**
  * Subtle intersection-observer scroll reveal wrapper with reduced-motion fallback.
  */
 export default function Reveal({ children, className = '', delay = 0 }) {
   const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(shouldSkipReveal);
 
   useEffect(() => {
+    if (visible) return undefined;
     const node = ref.current;
-    if (!node) return;
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return;
-    }
+    if (!node) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -29,7 +32,7 @@ export default function Reveal({ children, className = '', delay = 0 }) {
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [visible]);
 
   return (
     <div
