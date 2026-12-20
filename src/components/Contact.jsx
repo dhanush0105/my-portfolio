@@ -4,7 +4,6 @@ import {
   Briefcase,
   Check,
   Copy,
-  Download,
   Github,
   Linkedin,
   Mail,
@@ -151,7 +150,7 @@ export default function Contact() {
               </p>
 
               {/* Clean Interactive Action Tiles */}
-              <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 <a
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
@@ -190,26 +189,6 @@ export default function Contact() {
                     <p className="text-sm font-bold text-[var(--text-primary)]">GitHub</p>
                     <p className="mt-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
                       View repositories
-                    </p>
-                  </div>
-                </a>
-
-                <a
-                  href={PERSONAL_INFO.resumePath}
-                  download={PERSONAL_INFO.resumeFileName}
-                  className="btn-shimmer group flex flex-col justify-between rounded-xl border border-[var(--accent)]/40 bg-[var(--accent-soft)] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
-                >
-                  <div className="flex items-center justify-between">
-                    <Download className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-                    <ArrowUpRight
-                      className="h-4 w-4 text-[var(--accent)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <div className="mt-4">
-                    <p className="text-sm font-bold text-[var(--text-primary)]">Resume PDF</p>
-                    <p className="mt-0.5 font-mono text-[11px] text-[var(--accent)]">
-                      Direct download
                     </p>
                   </div>
                 </a>

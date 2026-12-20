@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import {
   ArrowDown,
   ArrowUpRight,
-  Download,
   FileText,
   Github,
   Linkedin,
@@ -105,13 +104,7 @@ function EditorialPortrait() {
             alt="Dhanush M - Software Developer and Full-Stack Engineer"
             loading="eager"
             decoding="async"
-            className="h-full w-full object-cover object-center saturate-[0.96] contrast-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-          />
-
-          {/* Subtle warm edge vignette */}
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1F1B18]/20 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-40"
-            aria-hidden="true"
+            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
         </div>
 
@@ -205,17 +198,8 @@ export default function Hero({ onOpenResumePreview }) {
               </a>
 
               <a
-                href={PERSONAL_INFO.resumePath}
-                download={PERSONAL_INFO.resumeFileName}
-                className="btn-shimmer inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-              >
-                <Download className="h-4 w-4 text-[var(--java-amber)]" aria-hidden="true" />
-                Download Resume
-              </a>
-
-              <a
                 href="#contact"
-                className="inline-flex items-center gap-2 rounded-xl border border-transparent px-4 py-3 text-sm font-semibold text-[var(--text-secondary)] transition-colors hover:border-[var(--border)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                className="btn-shimmer inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] backdrop-blur-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               >
                 <Mail className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 Contact Me

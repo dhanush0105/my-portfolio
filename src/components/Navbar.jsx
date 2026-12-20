@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Download, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { NAV_LINKS, PERSONAL_INFO } from '../data/portfolioData';
 import { useScrollSpy } from '../hooks/useScrollSpy';
 
@@ -83,22 +83,13 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Actions */}
-        <div className="flex items-center gap-2">
-          <a
-            href={PERSONAL_INFO.resumePath}
-            download={PERSONAL_INFO.resumeFileName}
-            className="btn-shimmer hidden items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-semibold text-[var(--text-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] lg:inline-flex"
-          >
-            <Download className="h-3.5 w-3.5 text-[var(--java-amber)]" aria-hidden="true" />
-            Resume
-          </a>
-
+        {/* Mobile Menu Trigger */}
+        <div className="flex items-center gap-2 md:hidden">
           <button
             ref={toggleBtnRef}
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-primary)]"
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-menu"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -132,15 +123,6 @@ export default function Navbar() {
                 </a>
               );
             })}
-            <a
-              href={PERSONAL_INFO.resumePath}
-              download={PERSONAL_INFO.resumeFileName}
-              onClick={() => setMenuOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-white"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              Download Resume
-            </a>
           </nav>
         </div>
       )}

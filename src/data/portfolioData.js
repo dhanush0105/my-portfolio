@@ -14,8 +14,6 @@ export const PERSONAL_INFO = {
   linkedin: 'https://www.linkedin.com/in/dhanushm0105/',
   heroTagline:
     'I build practical software solutions across backend systems, modern web technologies, and structured problem-solving.',
-  resumeFileName: 'Dhanush_M_Software_Developer_Resume.pdf',
-  resumePath: `${import.meta.env.BASE_URL}Dhanush_M_Resume.pdf`,
 };
 
 export const NAV_LINKS = [

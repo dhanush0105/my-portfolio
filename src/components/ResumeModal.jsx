@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Download, Printer, X } from 'lucide-react';
+import { Printer, X } from 'lucide-react';
 import {
   ABOUT_PARAGRAPHS,
   CERTIFICATIONS,
@@ -12,7 +12,7 @@ import {
 } from '../data/portfolioData';
 
 /**
- * Clean ATS-aligned Resume Preview modal with isolated print support and direct PDF download.
+ * Clean ATS-aligned Resume Preview modal with isolated print support.
  */
 export default function ResumeModal({ isOpen, onClose }) {
   useEffect(() => {
@@ -63,20 +63,11 @@ export default function ResumeModal({ isOpen, onClose }) {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-card)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white hover:brightness-110"
             >
               <Printer className="h-3.5 w-3.5" aria-hidden="true" />
               Print
             </button>
-
-            <a
-              href={PERSONAL_INFO.resumePath}
-              download={PERSONAL_INFO.resumeFileName}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white hover:brightness-110"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              Download PDF
-            </a>
 
             <button
               type="button"
